@@ -255,14 +255,14 @@ export default function Home() {
         </p>
         <p className="mt-2 flex items-center gap-2 text-zinc-300">
   <Mail className="h-4 w-4 text-violet-400" />
-  kalebworku@gmail.com
+  calebworku01@gmail.com
 </p>
 <p className="flex items-center gap-2 text-zinc-300">
   <MapPin className="h-4 w-4 text-violet-400" />
   Addis Ababa, Ethiopia
 </p>
        <a
-  href="mailto:kalebworku@gmail.com"
+  href="mailto:calebworku01@gmail.com"
   className="mt-6 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-violet-600 to-sky-500 px-6 py-3 text-sm font-medium"
 >
   Send Message
