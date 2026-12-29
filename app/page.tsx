@@ -1,5 +1,7 @@
 import { ArrowRight, Mail, MapPin, Send } from "lucide-react";
 import FadeIn from "@/components/fade-in";
+import Image from "next/image";
+import HeroPortrait from "@/components/hero-portrait";
 const techStack = [
   "Next.js",
   "TypeScript",
@@ -126,11 +128,7 @@ export default function Home() {
             </a>
           </div>
         </div>
-        <div className="flex justify-center">
-          <div className="flex h-72 w-72 items-center justify-center rounded-full border-4 border-violet-500/60 bg-gradient-to-br from-violet-600/30 to-sky-500/20 text-6xl font-bold shadow-[0_0_80px_rgba(139,92,246,0.45)]">
-            KW
-          </div>
-        </div>
+   <HeroPortrait />
       </section>
 </FadeIn>
 
