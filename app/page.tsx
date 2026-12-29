@@ -2,6 +2,10 @@ import { ArrowRight, Mail, MapPin, Send } from "lucide-react";
 import FadeIn from "@/components/fade-in";
 import Image from "next/image";
 import HeroPortrait from "@/components/hero-portrait";
+import ContactForm from "@/components/contact-form";
+
+
+
 const techStack = [
   "Next.js",
   "TypeScript",
@@ -275,6 +279,7 @@ export default function Home() {
   <MapPin className="h-4 w-4 text-violet-400" />
   Addis Ababa, Ethiopia
 </p>
+<ContactForm />
        <a
   href="mailto:calebworku01@gmail.com"
   className="mt-6 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-violet-600 to-sky-500 px-6 py-3 text-sm font-medium"
