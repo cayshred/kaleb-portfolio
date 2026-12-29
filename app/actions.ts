@@ -1,5 +1,5 @@
 "use server";
-
+import { prisma } from "@/lib/prisma";
 export type ContactState = {
   success: boolean;
   message: string;
@@ -21,7 +21,14 @@ export async function sendMessage(
     return { success: false, message: "Please enter a valid email." };
   }
 
-  console.log("New contact message:", { name, email, message });
+  try {
+  await prisma.contactMessage.create({
+    data: { name, email, message },
+  });
+} catch (error) {
+  console.error("Failed to save contact message:", error);
+  return { success: false, message: "Something went wrong. Please try again." };
+}
 
   return { success: true, message: "Message sent. I will reply soon." };
 }
