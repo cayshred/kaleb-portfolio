@@ -1,4 +1,5 @@
 import { ArrowRight, Mail, MapPin, Send } from "lucide-react";
+import FadeIn from "@/components/fade-in";
 const techStack = [
   "Next.js",
   "TypeScript",
@@ -88,7 +89,7 @@ export default function Home() {
           </div>
         </nav>
       </header>
-
+<FadeIn>
       <section
         id="home"
         className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-24 md:grid-cols-2"
@@ -131,7 +132,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+</FadeIn>
 
+<FadeIn>
       <section className="mx-auto max-w-6xl px-6">
         <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
           <h2 className="font-semibold">Tech Stack</h2>
@@ -148,7 +151,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+</FadeIn>
 
+<FadeIn>
       <section id="about" className="mx-auto max-w-6xl px-6 py-24">
         <h2 className="text-3xl font-bold">About Me</h2>
         <p className="mt-4 max-w-2xl text-zinc-400">
@@ -158,6 +163,9 @@ export default function Home() {
           things.
         </p>
       </section>
+</FadeIn>
+
+<FadeIn>
 <section id="services" className="mx-auto max-w-6xl px-6 pb-24">
   <h2 className="text-3xl font-bold">What I Do</h2>
   <div className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -184,7 +192,9 @@ export default function Home() {
     ))}
   </div>
 </section>
+</FadeIn>
 
+<FadeIn>
       <section id="skills" className="mx-auto max-w-6xl px-6 pb-24">
         <h2 className="text-3xl font-bold">My Skills</h2>
         <div className="mt-8 grid gap-6 sm:grid-cols-2">
@@ -204,7 +214,9 @@ export default function Home() {
           ))}
         </div>
       </section>
+</FadeIn>
 
+<FadeIn>
       <section id="projects" className="mx-auto max-w-6xl px-6 pb-24">
         <h2 className="text-3xl font-bold">My Projects</h2>
         <div className="mt-8 grid gap-4 sm:grid-cols-3">
@@ -231,7 +243,9 @@ export default function Home() {
           ))}
         </div>
       </section>
-
+</FadeIn> 
+ 
+ <FadeIn>
       <section id="experience" className="mx-auto max-w-6xl px-6 pb-24">
         <h2 className="text-3xl font-bold">Experience &amp; Education</h2>
         <div className="mt-8 space-y-6 border-l border-violet-500/40 pl-6">
@@ -247,7 +261,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+</FadeIn>
 
+<FadeIn>
       <section id="contact" className="mx-auto max-w-6xl px-6 pb-24">
         <h2 className="text-3xl font-bold">Contact Me</h2>
         <p className="mt-4 text-zinc-400">
@@ -269,6 +285,7 @@ export default function Home() {
   <Send className="h-4 w-4" />
 </a>
       </section>
+</FadeIn>
 
       <footer className="border-t border-white/10 py-6 text-center text-sm text-zinc-500">
         © {new Date().getFullYear()} Kaleb Worku. All rights reserved.
