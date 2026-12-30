@@ -18,7 +18,7 @@ export default function ExperienceCard({ visible }: { visible: boolean }) {
                 <div className="relative">
                   <span className="absolute -left-[39px] top-1 h-3.5 w-3.5 rounded-full bg-[#ae93b5] shadow-[0_0_18px_rgba(174,147,181,0.8)]" />
                   <p className="text-sm font-medium text-[var(--muted)]">
-                    2021 – 2025
+                    2022 – 2025
                   </p>
                   <h3 className="mt-1 font-bold">BSc in Computer Science</h3>
                   <p className="text-sm text-[var(--muted)]">
@@ -29,10 +29,21 @@ export default function ExperienceCard({ visible }: { visible: boolean }) {
                 <div className="relative">
                   <span className="absolute -left-[39px] top-1 h-3.5 w-3.5 rounded-full bg-[#ae93b5] shadow-[0_0_18px_rgba(174,147,181,0.8)]" />
                   <p className="text-sm font-medium text-[var(--muted)]">
+                    2024 – Present
+                  </p>
+                  <h3 className="mt-1 font-bold">Web Developer</h3>
+                  <p className="text-sm text-[var(--muted)]">Freelance</p>
+                </div>
+
+                <div className="relative">
+                  <span className="absolute -left-[39px] top-1 h-3.5 w-3.5 rounded-full bg-[#ae93b5] shadow-[0_0_18px_rgba(174,147,181,0.8)]" />
+                  <p className="text-sm font-medium text-[var(--muted)]">
                     2025 – Present
                   </p>
-                  <h3 className="mt-1 font-bold">Full-Stack Developer</h3>
-                  <p className="text-sm text-[var(--muted)]">Freelance / Office</p>
+                  <h3 className="mt-1 font-bold">IS Officer</h3>
+                  <p className="text-sm text-[var(--muted)]">
+                    Commercial Bank of Ethiopia
+                  </p>
                 </div>
               </div>
             </article>
