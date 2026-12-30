@@ -13,11 +13,29 @@ import StatsCard from "@/components/portfolio/stats-card";
 import ContactCard from "@/components/portfolio/contact-card";
 import Services from "@/components/portfolio/services";
 import Footer from "@/components/portfolio/footer";
-import type { Section, Theme } from "@/components/portfolio/data";
+import { defaultExperience, defaultServices, defaultSettings, defaultSocial, defaultTech, projects as defaultProjects, skills as defaultSkills, type Section, type Theme } from "@/components/portfolio/data";
 
 export default function Home() {
   const [activeSection, setActiveSection] = useState<Section>("home");
   const [theme, setTheme] = useState<Theme>("dark");
+  const [projectItems, setProjectItems] = useState(defaultProjects);
+  const [skillItems, setSkillItems] = useState(defaultSkills);
+  const [settings, setSettings] = useState(defaultSettings);
+  const [socialItems, setSocialItems] = useState(defaultSocial);
+  const [techItems, setTechItems] = useState(defaultTech);
+  const [serviceItems, setServiceItems] = useState(defaultServices);
+  const [experienceItems, setExperienceItems] = useState(defaultExperience);
+  useEffect(() => {
+    fetch("/api/content").then(r=>r.json()).then(d=>{
+      if (d.projects?.length) setProjectItems(d.projects);
+      if (d.skills?.length) setSkillItems(d.skills);
+      if (d.settings && Object.keys(d.settings).length) setSettings({...defaultSettings,...d.settings});
+      if (d.social?.length) setSocialItems(d.social);
+      if (d.tech?.length) setTechItems(d.tech);
+      if (d.services?.length) setServiceItems(d.services);
+      if (d.experience?.length) setExperienceItems(d.experience);
+    }).catch(()=>{});
+  }, []);
 
   useEffect(() => {
     const saved = window.localStorage.getItem("kaleb-theme");
@@ -38,6 +56,7 @@ export default function Home() {
   const isHome = activeSection === "home";
 
   const themeVars = (
+
     theme === "dark"
       ? {
           "--bg": "#0b0810",
@@ -73,7 +92,7 @@ export default function Home() {
 
   return (
     <main
-      style={themeVars}
+      style={{...themeVars,"--accent":settings.accentColor||"#AE93B5","--accent-text":theme==="dark"?(settings.accentColor||"#d8c7de"):"#6f557d"} as CSSProperties}
       className="min-h-screen overflow-x-clip bg-[var(--bg)] text-[var(--text)] transition-colors duration-300"
     >
       <div className="relative mx-auto w-full max-w-[1500px] px-4 pt-[132px] sm:px-6 lg:px-10 lg:pt-[76px]">
@@ -82,12 +101,13 @@ export default function Home() {
           goTo={goTo}
           theme={theme}
           toggleTheme={toggleTheme}
+          settings={settings}
         />
 
         {isHome && (
           <>
-            <Hero goTo={goTo} />
-            <TechStack />
+            <Hero goTo={goTo} settings={settings} social={socialItems} />
+            <TechStack items={techItems} />
           </>
         )}
 
@@ -104,12 +124,10 @@ export default function Home() {
               <AboutCard
                 visible={isHome || activeSection === "about"}
                 goTo={goTo}
+                settings={settings}
               />
-              <ProjectsCard
-                visible={isHome || activeSection === "projects"}
-                goTo={goTo}
-              />
-              <SkillsCard visible={isHome || activeSection === "skills"} />
+              <ProjectsCard visible={isHome || activeSection === "projects"} goTo={goTo} items={projectItems} />
+              <SkillsCard visible={isHome || activeSection === "skills"} items={skillItems} />
             </section>
           </FadeIn>
         )}
@@ -127,19 +145,22 @@ export default function Home() {
             >
               <ExperienceCard
                 visible={isHome || activeSection === "experience"}
+                items={experienceItems}
               />
-              <StatsCard visible={isHome || activeSection === "experience"} />
+              <StatsCard visible={isHome || activeSection === "experience"} settings={settings} />
               <ContactCard
                 visible={isHome || activeSection === "contact"}
                 theme={theme}
+                settings={settings}
+                social={socialItems}
               />
             </section>
           </FadeIn>
         )}
 
-        {isHome && <Services />}
+        {isHome && <Services items={serviceItems} />}
 
-        <Footer />
+        <Footer settings={settings} />
       </div>
     </main>
   );

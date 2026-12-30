@@ -3,17 +3,19 @@ import {
   ArrowUpRight,
   FolderKanban,
 } from "lucide-react";
-import { projects, type Section } from "./data";
+import { projects as defaultProjects, type Section } from "./data";
+type ProjectItem={title:string;description:string;tags:string[]};
 
-export default function ProjectsCard({ visible, goTo }: { visible: boolean; goTo: (section: Section) => void }) {
+export default function ProjectsCard({ visible, goTo, items }: { visible: boolean; goTo: (section: Section) => void; items?: ProjectItem[] }) {
+  const projects = items && items.length ? items : defaultProjects;
   return (
             <article
               id="projects"
-              className={`${visible ? "" : "hidden"} rounded-3xl border border-[#ae93b5]/25 bg-[var(--card-bg)] p-6 shadow-[0_20px_60px_rgba(0,0,0,0.35)]`}
+              className={`${visible ? "" : "hidden"} rounded-3xl border border-[var(--accent)]/25 bg-[var(--card-bg)] p-6 shadow-[0_20px_60px_rgba(0,0,0,0.35)]`}
             >
               <div className="flex items-center justify-between gap-4">
                 <h2 className="flex items-center gap-3 text-2xl font-bold">
-                  <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#ae93b5]/15 text-[var(--accent-text)]">
+                  <span className="grid h-10 w-10 place-items-center rounded-xl bg-[var(--accent)]/15 text-[var(--accent-text)]">
                     <FolderKanban className="h-5 w-5" />
                   </span>
                   My Projects
@@ -32,7 +34,7 @@ export default function ProjectsCard({ visible, goTo }: { visible: boolean; goTo
                 {projects.map((project, index) => (
                   <div
                     key={project.title}
-                    className="overflow-hidden rounded-2xl border border-[#ae93b5]/20 bg-[#100b17]"
+                    className="overflow-hidden rounded-2xl border border-[var(--accent)]/20 bg-[#100b17]"
                   >
                     <div className="relative h-32 overflow-hidden bg-gradient-to-br from-[var(--grad-1)] via-[#17111f] to-[#0b0810]">
                       <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_20%,rgba(174,147,181,0.45),transparent_45%)]" />
@@ -46,20 +48,20 @@ export default function ProjectsCard({ visible, goTo }: { visible: boolean; goTo
                           <p className="text-center text-[8px] text-[var(--muted)]">
                             steps
                           </p>
-                          <div className="mx-auto mt-2 h-9 w-9 rounded-full border-4 border-[#ae93b5] border-t-transparent" />
+                          <div className="mx-auto mt-2 h-9 w-9 rounded-full border-4 border-[var(--accent)] border-t-transparent" />
                         </div>
                       )}
 
                       {index === 1 && (
                         <div className="absolute inset-x-4 bottom-4 top-5 rounded-xl border border-[#d8c7de]/35 bg-[#f5f0f7] p-3 shadow-2xl">
-                          <div className="mb-3 h-2 w-1/2 rounded bg-[#ae93b5]" />
+                          <div className="mb-3 h-2 w-1/2 rounded bg-[var(--accent)]" />
                           <div className="flex h-14 items-end gap-2">
                             <span
                               className="w-4 rounded-t bg-[#c9bdd1]"
                               style={{ height: "35%" }}
                             />
                             <span
-                              className="w-4 rounded-t bg-[#ae93b5]"
+                              className="w-4 rounded-t bg-[var(--accent)]"
                               style={{ height: "65%" }}
                             />
                             <span
@@ -67,7 +69,7 @@ export default function ProjectsCard({ visible, goTo }: { visible: boolean; goTo
                               style={{ height: "50%" }}
                             />
                             <span
-                              className="w-4 rounded-t bg-[#ae93b5]"
+                              className="w-4 rounded-t bg-[var(--accent)]"
                               style={{ height: "90%" }}
                             />
                             <span
@@ -82,13 +84,13 @@ export default function ProjectsCard({ visible, goTo }: { visible: boolean; goTo
                         <div className="absolute inset-x-4 bottom-4 top-5 overflow-hidden rounded-xl border border-[#d8c7de]/35 bg-[var(--code)] p-3 shadow-2xl">
                           <p className="text-[10px] font-bold">
                             Hi, I&apos;m{" "}
-                            <span className="text-[#ae93b5]">Kaleb Worku</span>
+                            <span className="text-[var(--accent)]">Kaleb Worku</span>
                           </p>
                           <p className="mt-1 text-[8px] text-[var(--muted)]">
                             Full-Stack Developer
                           </p>
                           <div className="absolute bottom-2 right-3 h-14 w-10 rounded-t-full bg-gradient-to-b from-[#d8c7de] to-[#7e6396]" />
-                          <div className="mt-3 h-5 w-16 rounded-full bg-[#ae93b5]" />
+                          <div className="mt-3 h-5 w-16 rounded-full bg-[var(--accent)]" />
                         </div>
                       )}
                     </div>
@@ -106,7 +108,7 @@ export default function ProjectsCard({ visible, goTo }: { visible: boolean; goTo
                           {project.tags.map((tag) => (
                             <span
                               key={tag}
-                              className="rounded-md border border-[#ae93b5]/30 px-2 py-1 text-[11px] font-medium text-[var(--heading)]"
+                              className="rounded-md border border-[var(--accent)]/30 px-2 py-1 text-[11px] font-medium text-[var(--heading)]"
                             >
                               {tag}
                             </span>

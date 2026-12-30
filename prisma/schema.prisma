@@ -13,11 +13,59 @@ datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
 }
-
 model ContactMessage {
   id        Int      @id @default(autoincrement())
   name      String
   email     String
   message   String
+  read      Boolean  @default(false)
   createdAt DateTime @default(now())
+}
+model Project {
+  id          Int    @id @default(autoincrement())
+  title       String
+  description String
+  tags        String
+  sortOrder   Int    @default(0)
+}
+
+model Skill {
+  id        Int    @id @default(autoincrement())
+  name      String
+  level     Int
+  sortOrder Int    @default(0)
+}
+model SiteSetting {
+  id    Int    @id @default(autoincrement())
+  key   String @unique
+  value String
+}
+model SocialLink {
+  id Int @id @default(autoincrement())
+  label String
+  href String
+  icon String
+  sortOrder Int @default(0)
+}
+model TechItem {
+  id Int @id @default(autoincrement())
+  name String
+  icon String
+  color String @default("currentColor")
+  sortOrder Int @default(0)
+}
+model ServiceItem {
+  id Int @id @default(autoincrement())
+  title String
+  description String
+  tags String
+  icon String
+  sortOrder Int @default(0)
+}
+model ExperienceItem {
+  id Int @id @default(autoincrement())
+  period String
+  title String
+  place String
+  sortOrder Int @default(0)
 }

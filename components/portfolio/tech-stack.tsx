@@ -1,13 +1,14 @@
-import FadeIn from "@/components/fade-in";
-import { techStack } from "./data";
 import { Layers3 } from "lucide-react";
+import FadeIn from "@/components/fade-in";
+import { defaultTech, techIcons } from "./data";
 
-export default function TechStack() {
+export default function TechStack({ items = defaultTech }: { items?: {name:string;icon:string;color:string}[] }) {
+  const techStack = items.length ? items : defaultTech;
   return (
         <FadeIn>
-          <section className="grid overflow-hidden rounded-3xl border border-[#ae93b5]/25 bg-[var(--card-bg)] shadow-[0_20px_60px_rgba(0,0,0,0.35)] backdrop-blur sm:grid-cols-2 lg:grid-cols-[1.35fr_repeat(10,1fr)]">
-            <div className="flex items-center gap-4 border-b border-[#ae93b5]/15 p-5 lg:border-b-0 lg:border-r">
-              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[#ae93b5]/15 text-[var(--accent-text)]">
+          <section className="grid overflow-hidden rounded-3xl border border-[var(--accent)]/25 bg-[var(--card-bg)] shadow-[0_20px_60px_rgba(0,0,0,0.35)] backdrop-blur sm:grid-cols-2 lg:grid-cols-[1.35fr_repeat(10,1fr)]">
+            <div className="flex items-center gap-4 border-b border-[var(--accent)]/15 p-5 lg:border-b-0 lg:border-r">
+              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[var(--accent)]/15 text-[var(--accent-text)]">
                 <Layers3 className="h-6 w-6" />
               </span>
               <div>
@@ -19,12 +20,12 @@ export default function TechStack() {
             </div>
 
             {techStack.map((tech) => {
-              const Icon = tech.icon;
+              const Icon = techIcons[tech.icon] || techIcons.nextjs;
 
               return (
                 <div
                   key={tech.name}
-                  className="flex min-h-24 flex-col items-center justify-center gap-2 border-b border-r border-[#ae93b5]/10 p-3 text-center last:border-r-0 lg:border-b-0"
+                  className="flex min-h-24 flex-col items-center justify-center gap-2 border-b border-r border-[var(--accent)]/10 p-3 text-center last:border-r-0 lg:border-b-0"
                 >
                   <Icon
                     aria-label={tech.name}

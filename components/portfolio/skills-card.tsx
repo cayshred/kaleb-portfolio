@@ -1,16 +1,18 @@
 import {
   BarChart3,
 } from "lucide-react";
-import { skills } from "./data";
+import { skills as defaultSkills } from "./data";
+type SkillItem={name:string;level:number};
 
-export default function SkillsCard({ visible }: { visible: boolean }) {
+export default function SkillsCard({ visible, items }: { visible: boolean; items?: SkillItem[] }) {
+  const skills = items && items.length ? items : defaultSkills;
   return (
             <article
               id="skills"
-              className={`${visible ? "" : "hidden"} rounded-3xl border border-[#ae93b5]/25 bg-[var(--card-bg)] p-6 shadow-[0_20px_60px_rgba(0,0,0,0.35)]`}
+              className={`${visible ? "" : "hidden"} rounded-3xl border border-[var(--accent)]/25 bg-[var(--card-bg)] p-6 shadow-[0_20px_60px_rgba(0,0,0,0.35)]`}
             >
               <h2 className="flex items-center gap-3 text-2xl font-bold">
-                <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#ae93b5]/15 text-[var(--accent-text)]">
+                <span className="grid h-10 w-10 place-items-center rounded-xl bg-[var(--accent)]/15 text-[var(--accent-text)]">
                   <BarChart3 className="h-5 w-5" />
                 </span>
                 My Skills
@@ -27,7 +29,7 @@ export default function SkillsCard({ visible }: { visible: boolean }) {
                     </div>
                     <div className="h-2 overflow-hidden rounded-full bg-[var(--border-soft)]">
                       <div
-                        className="h-full rounded-full bg-gradient-to-r from-[#7e6396] via-[#ae93b5] to-[#d8c7de]"
+                        className="h-full rounded-full bg-gradient-to-r from-[#7e6396] via-[var(--accent)] to-[#d8c7de]"
                         style={{ width: `${skill.level}%` }}
                       />
                     </div>

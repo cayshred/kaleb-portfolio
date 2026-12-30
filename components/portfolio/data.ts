@@ -1,4 +1,4 @@
-import { Database, Globe, Server, Smartphone } from "lucide-react";
+import { Code2, Database, Globe, Server, Smartphone } from "lucide-react";
 import {
   SiDocker,
   SiGit,
@@ -129,4 +129,45 @@ export const socialLinks = [
     href: "https://www.linkedin.com/in/kalebworku",
     icon: FaLinkedinIn,
   },
+];
+
+export type SiteSettings = Record<string,string>;
+export const defaultSettings: SiteSettings = {
+  name:"Kaleb Worku", role:"Full-Stack Developer",
+  heroDescription:"I build modern, scalable and secure web applications with a passion for clean code and great user experiences.",
+  availability:"Available for new opportunities",
+  aboutText:"I'm a Computer Science graduate from Arba Minch University, specializing in full-stack development. I love solving real-world problems with technology, and I'm always eager to learn new things.",
+  email:"calebworku01@gmail.com", location:"Addis Ababa, Ethiopia",
+  contactIntro:"Let's work together! Feel free to reach out.",
+  footerText:"Building a better digital future together",
+  statProjects:"3+", statYears:"1+", statDegree:"BSc", primaryButton:"View My Projects", secondaryButton:"Contact Me", aboutTitle:"About Me", accentColor:"#AE93B5",
+};
+export const techIcons: Record<string,any> = {
+  nextjs:SiNextdotjs, typescript:SiTypescript, react:SiReact, tailwind:SiTailwindcss,
+  nodejs:SiNodedotjs, postgresql:SiPostgresql, prisma:SiPrisma, docker:SiDocker, git:SiGit, vercel:SiVercel,
+};
+export const socialIcons: Record<string,any> = {
+  instagram:FaInstagram, telegram:FaTelegramPlane, github:FaGithub, linkedin:FaLinkedinIn,
+};
+export const serviceIcons: Record<string,any> = {
+  globe:Globe, smartphone:Smartphone, server:Server, database:Database, code:Code2,
+};
+export const defaultTech = [
+  {name:"Next.js",icon:"nextjs",color:"currentColor"},{name:"TypeScript",icon:"typescript",color:"#3178c6"},
+  {name:"React",icon:"react",color:"#61dafb"},{name:"Tailwind CSS",icon:"tailwind",color:"#38bdf8"},
+  {name:"Node.js",icon:"nodejs",color:"#5fa04e"},{name:"PostgreSQL",icon:"postgresql",color:"#4169e1"},
+  {name:"Prisma",icon:"prisma",color:"currentColor"},{name:"Docker",icon:"docker",color:"#2496ed"},
+  {name:"Git",icon:"git",color:"#f05032"},{name:"Vercel",icon:"vercel",color:"currentColor"},
+];
+export const defaultSocial = [
+  {label:"Instagram",href:"https://instagram.com/cashredd",icon:"instagram"},
+  {label:"Telegram",href:"https://t.me/cayshred",icon:"telegram"},
+  {label:"GitHub",href:"https://github.com/cayshred",icon:"github"},
+  {label:"LinkedIn",href:"https://www.linkedin.com/in/kalebworku",icon:"linkedin"},
+];
+export const defaultServices = services.map(s=>({title:s.title,description:s.description,tags:s.tags,icon:s.title.includes("Mobile")?"smartphone":s.title.includes("Backend")?"server":s.title.includes("Database")?"database":"globe"}));
+export const defaultExperience = [
+  {period:"2021 – 2025",title:"BSc in Computer Science",place:"Arba Minch University"},
+  {period:"2024 – Present",title:"Web Developer",place:"Freelance"},
+  {period:"2024 – Present",title:"IS Officer",place:"Commercial Bank of Ethiopia"},
 ];
